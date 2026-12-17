@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-3 函數｜零基礎慢慢懂・動圖與公式拆解</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <style>
+    :root { --bg:#0b0f19; --surface:#131a2a; --card:#182135; --border:#2a3650; --text:#e6edf7; --muted:#94a3b8; --blue:#58c4dd; --yellow:#facc15; --green:#83c167; --red:#fc6255; --orange:#fb923c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.9; font-size:16.5px; }
+    .wrap { max-width:820px; margin:0 auto; padding:40px 22px 90px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:44px; }
+    .tag { display:inline-block; font-size:13px; font-weight:700; color:var(--blue); background:rgba(88,196,221,0.14); border:1px solid rgba(88,196,221,0.35); padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+    h1 { font-size:32px; margin:6px 0 12px; line-height:1.35; }
+    .lead { color:var(--muted); margin:0; }
+    nav.toc { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    nav.toc a { color:var(--text); text-decoration:none; font-size:14px; background:var(--surface); border:1px solid var(--border); padding:7px 14px; border-radius:10px; }
+    nav.toc a:hover { border-color:var(--blue); color:var(--blue); }
+    section { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:34px 30px; margin-bottom:44px; }
+    .step-badge { display:inline-block; font-size:12.5px; font-weight:700; color:var(--yellow); margin-bottom:6px; }
+    h2 { font-size:25px; margin:0 0 18px; color:#fff; }
+    .gif-box { margin:24px 0; background:#0e131f; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .gif-box img { display:block; width:100%; height:auto; }
+    .gif-cap { padding:12px 16px; font-size:14.5px; color:var(--muted); border-top:1px solid var(--border); }
+    .eq-box { background:#101726; border:1px solid #304163; border-radius:14px; padding:20px 22px; margin:22px 0; }
+    .eq-box-title { font-size:14px; font-weight:700; color:var(--blue); margin-bottom:10px; }
+    .eq-main { text-align:center; font-size:19px; padding:10px 0 14px; border-bottom:1px dashed var(--border); margin-bottom:14px; }
+    .eq-parts { list-style:none; padding:0; margin:0; }
+    .eq-parts li { margin-bottom:10px; padding-left:14px; border-left:3px solid var(--blue); font-size:15.5px; }
+    .example { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:18px 0; }
+    .example-q { font-weight:700; color:#fff; margin-bottom:10px; }
+    ol.sop-list { margin:8px 0 0; padding-left:22px; }
+    ol.sop-list li { margin-bottom:8px; }
+    details { margin-top:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:12px 16px; }
+    summary { cursor:pointer; font-weight:700; color:var(--yellow); }
+    footer { text-align:center; color:var(--muted); font-size:13.5px; margin-top:48px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">選修數學甲（上）1-3｜零基礎慢慢懂版本（Manim 動圖）</span>
+      <h1>1-3 函數：先看懂直覺，再學會解題</h1>
+      <p class="lead">把函數當成一台輸入輸出機器，4 支動圖一次搞懂定義域、奇偶對稱、絕對值與高斯階梯、合成串聯、以及反函數鏡射！</p>
+      <nav class="toc">
+        <a href="../index.html">← 回第一章目錄</a>
+        <a href="#s1">1. 定義域與奇偶性</a>
+        <a href="#s2">2. 絕對值與高斯 [x]</a>
+        <a href="#s3">3. 四則與合成函數</a>
+        <a href="#s4">4. 反函數與一對一</a>
+        <a href="#traps">⚠️ 六大反例陷阱</a>
+        <a href="#sop">★ 全域解題 SOP</a>
+      </nav>
+    </header>
+
+    <section id="s1">
+      <div class="step-badge">第 1 步｜認識函數機器與對稱性</div>
+      <h2>定義域、對應域、值域怎麼分？奇偶函數長怎樣？</h2>
+      <div class="gif-box">
+        <img src="gifs/01_function_domain_parity.gif" alt="定義域值域與奇偶函數動圖" />
+        <div class="gif-cap"><strong>看圖重點：</strong>前半段看 \(f(x)=x^2\) 怎麼把輸入送進「值域（只是對應域的子集）」；後半段看偶函數對稱 \(y\) 軸、奇函數對稱原點！</div>
+      </div>
+      <div class="eq-box">
+        <div class="eq-box-title">求定義域 3 條禁令 ＋ 奇偶判定公式</div>
+        <div class="eq-main">$$f: A \to B \quad\text{｜}\quad \text{偶：}f(-x)=f(x) \quad\text{｜}\quad \text{奇：}f(-x)=-f(x)$$</div>
+        <ul class="eq-parts">
+          <li><strong>什麼才叫函數？</strong> 對定義域 \(A\) 中每個輸入 \(x\)，在 \(B\) 中都<strong>「恰有唯一一個」</strong>輸出 \(y\)（多對一 OK、一對多不行！圖形用<strong>垂直線檢定</strong>：鉛直線至多交 1 點才是函數；反函數則用<strong>水平線檢定</strong>！）。</li>
+          <li><strong>3 條自然定義域禁令</strong>：① 分母 \(\neq 0\)；② 偶次根號內 \(\ge 0\)；③ \(\log\) 真數 \(> 0\)。</li>
+          <li><strong>指數函數 \(f(x)=2^x\)</strong>：定義域 \(\mathbb{R}\)，值域 \(\{y \mid y > 0\}\)。</li>
+          <li><strong>偶函數</strong>（吃掉負號，對稱 \(y\) 軸，如 \(x^2, \cos x\)）；<strong>奇函數</strong>（吐出負號，對稱原點，如 \(x^3, \sin x\)）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="s2">
+      <div class="step-badge">第 2 步｜兩大特殊函數</div>
+      <h2>絕對值平移（左加右減！）與高斯函數 \([x]\) 階梯</h2>
+      <div class="gif-box">
+        <img src="gifs/02_abs_and_floor.gif" alt="絕對值平移與高斯函數動圖" />
+        <div class="gif-cap"><strong>看圖重點：</strong>左圖看 \(|x+2|\) 尖點跑到 \(x=-2\)（左移）；右圖看 \([x]\) 每一階都是「左實右空」，特別小心負小數 \([-3.2]=-4\)！</div>
+      </div>
+      <div class="eq-box">
+        <div class="eq-box-title">把方程式拆成零件看</div>
+        <div class="eq-main">$$[x] = n \iff n \le x < n+1$$</div>
+        <ul class="eq-parts">
+          <li><strong>分段函數怎麼讀？</strong> 同一個函數在不同 \(x\) 範圍用不同公式（像 \(|x| = \begin{cases} x, & x\ge 0 \\ -x, & x<0 \end{cases}\)），<strong>永遠先看大括號右邊條件，再代對應那一行</strong>！</li>
+          <li><strong>高斯函數人話翻譯</strong>：在數線上站到 \(x\)，往左邊看最近的整數（自己已是整數就原地不動）。</li>
+          <li><strong>定義域／值域</strong>：高斯函數定義域是 \(\mathbb{R}\)，值域是所有整數 \(\mathbb{Z}\)。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="s3">
+      <div class="step-badge">第 3 步｜函數的組合</div>
+      <h2>四則運算與合成函數 \((f\circ g)(x) = f(g(x))\)</h2>
+      <div class="gif-box">
+        <img src="gifs/03_composite_machine.gif" alt="合成函數雙機串聯動圖" />
+        <div class="gif-cap"><strong>看圖重點：</strong>永遠「由右往左（由內往外）」進機器！順序對調（先 \(f\) 後 \(g\) vs 先 \(g\) 後 \(f\)）結果通常完全不同！</div>
+      </div>
+      <div class="eq-box">
+        <div class="eq-box-title">定義域口訣</div>
+        <ul class="eq-parts">
+          <li><strong>四則運算</strong>：\(f\pm g, fg\) 取兩邊交集；商 \(\frac{f}{g}\) 在交集裡再<strong>扣掉 \(g(x)=0\)</strong>。</li>
+          <li><strong>合成函數 \(f(g(x))\)</strong>：過兩關——① \(x\) 讓內層 \(g(x)\) 有意義；② 算出來的 \(g(x)\) 落在外層 \(f\) 的定義域裡。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="s4">
+      <div class="step-badge">第 4 步｜倒帶機器</div>
+      <h2>反函數：沿著 \(y=x\) 翻轉，且必須「一對一」！</h2>
+      <div class="gif-box">
+        <img src="gifs/04_inverse_symmetry.gif" alt="反函數鏡射與水平線檢定動圖" />
+        <div class="gif-cap"><strong>看圖重點：</strong>左圖看 \(2^x\) 與 \(\log_2 x\) 點 \((1,2)\leftrightarrow(2,1)\) 對稱於 \(y=x\)；右圖看水平線切過 \(x^2\) 交兩點 → 無法倒帶，沒有反函數！</div>
+      </div>
+    </section>
+
+    <section id="traps">
+      <div class="step-badge">觀念體檢｜6 顆必避地雷</div>
+      <h2>⚠️ 看起來可以，其實不行！1-3 六大反例陷阱</h2>
+      <div class="example"><div class="example-q">陷阱 1：「\(f^{-1}(x)\) 就是 \(\frac{1}{f(x)}\)（\(-1\) 次方）嗎？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>反例：</strong>\(f(x)=2^x\) 的反函數是 \(\log_2 x\)，絕不是 \(2^{-x}\)！\(-1\) 是<strong>反函數記號，非次方</strong>。</p></details>
+      </div>
+      <div class="example"><div class="example-q">陷阱 2：「\(\frac{x^2-3x-4}{x+1}\) 可以約分成 \(x-4\)，所以定義域是所有實數 \(\mathbb{R}\)？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>破綻：</strong>定義域一定要在<strong>約分之前</strong>就先扣掉分母為 \(0\) 的點！\(x=-1\) 代回原式是 \(\frac{0}{0}\)，所以定義域是 \(\mathbb{R}\setminus\{-1\}\)。</p></details>
+      </div>
+      <div class="example"><div class="example-q">陷阱 3：「\([-3.2]\) 把小數去掉就是 \(-3\) 吧？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>破綻：</strong>\(-3 > -3.2\) 違反「不大於」！負數要往數線左邊找更小的整數，故 \([-3.2] = \mathbf{-4}\)。</p></details>
+      </div>
+      <div class="example"><div class="example-q">陷阱 4：「\(|x+2|\) 是加 \(2\)，所以圖形往右移 \(2\) 格？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>破綻：</strong>令裡面 \(=0\) 得 \(x=-2\)，所以頂點在 \((-2,0)\)，是<strong>往左移 \(2\) 格</strong>（左加右減）！</p></details>
+      </div>
+      <div class="example"><div class="example-q">陷阱 5：「\((f\circ g)(x)\) 跟 \((g\circ f)(x)\) 順序對調結果一樣嗎？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>反例：</strong>範例 7 中 \((g\circ f)(x) = \sqrt{16+6x-x^2}\)，但 \((f\circ g)(x) = 16+6\sqrt{x}-x\)（提醒：講義手寫處漏了係數 \(6\) 且 \((\sqrt{x})^2=x\) 不是 \(x^2\)！），完全不同。</p></details>
+      </div>
+      <div class="example"><div class="example-q">陷阱 6：「\(y=x^2\) 永遠沒有反函數？」</div>
+        <details><summary>看反例與破綻</summary><p><strong>破綻：</strong>在 \(\mathbb{R}\) 上沒有，但若把定義域限制成 \(x\ge 0\)，就變成一對一，立刻有反函數 \(\sqrt{x}\)！</p></details>
+      </div>
+    </section>
+
+    <section id="sop">
+      <div class="step-badge">考場急救手冊｜5 大題型全覆蓋</div>
+      <h2>★ 1-3 全域解題 SOP（逐步流程 + 實戰例題）</h2>
+      <div class="example">
+        <div class="example-q">SOP 類型 1：求定義域與四則運算定義域（講義範例 6、演練 6、類題）</div>
+        <ol class="sop-list"><li>檢查 3 禁令：分母 \(\neq 0\)、根號 \(\ge 0\)、\(\log\) 真數 \(>0\)。</li><li>加減乘取交集；商函數在交集裡再挖掉 \(g(x)=0\)（不可先約分）。</li></ol>
+        <details><summary>看例題：範例 6、演練 6、類題</summary>
+          <p><strong>範例 6：</strong>\(f+g\) 為 \(\mathbb{R}\)，\(\frac{f}{g}\) 為 \(\mathbb{R}\setminus\{-1\}\)。<br/>
+          <strong>演練 6：</strong>\(\log(1+x)\) 要 \(x>-1\)、\(\log(1-x)\) 要 \(x<1\) → \(f\pm g\) 交集為 <strong>\((-1, 1)\)</strong>。<br/>
+          <strong>類題：</strong>\(\sqrt{4-x^2}\) 要 \([-2,2]\)、\(\sqrt{1-x}\) 要 \(x\le 1\) → \(f+g\) 為 <strong>\([-2, 1]\)</strong>；\(\frac{f}{g}\) 扣 \(x=1\) 得 <strong>\([-2, 1)\)</strong>。</p>
+        </details>
+      </div>
+      <div class="example">
+        <div class="example-q">SOP 類型 2：判斷奇偶性</div>
+        <ol class="sop-list"><li>確認定義域關於原點對稱。</li><li>代入 \(f(-x)\)：等於 \(f(x)\) 為偶函數；等於 \(-f(x)\) 為奇函數；否則非奇非偶。</li></ol>
+        <details><summary>看例題：4 題一次練會</summary>
+          <p>(1) \(x^4-3x^2+1\) → <strong>偶函數</strong>；(2) \(x^3-\sin x\) → <strong>奇函數</strong>；(3) \(x^2+x\) → <strong>非奇非偶</strong>；(4) \(x^2\)（限制 \([0,2]\)）因定義域不對稱原點 → <strong>非奇非偶</strong>！</p>
+        </details>
+      </div>
+      <div class="example">
+        <div class="example-q">SOP 類型 3：絕對值、分段函數 &amp; 高斯函數（講義範例 4、演練 4）</div>
+        <ol class="sop-list"><li>\(|x-h|\) 找尖點 \((h,0)\) 畫 V 字（\(|x+2|\) 尖點 \((-2,0)\)；\(|x-1|\) 尖點 \((1,0)\)）。</li><li>分段函數先看大括號右邊條件選行；高斯 \([x]=n \iff n\le x < n+1\)。</li></ol>
+        <details><summary>看例題：高斯計算與不等式</summary>
+          <p>(1) \([2.7]+[-2.7] = 2 + (-3) = \mathbf{-1}\)。<br/>
+          (2) 解 \([2x-1]=3\) → \(3\le 2x-1 < 4 \implies \mathbf{2 \le x < \frac{5}{2}}\)。</p>
+        </details>
+      </div>
+      <div class="example">
+        <div class="example-q">SOP 類型 4：合成函數與定義域（講義範例 7）</div>
+        <ol class="sop-list"><li>由內往外代入求出式子。</li><li>定義域驗兩關：內層有意義，且內層輸出落在外層定義域裡。</li></ol>
+        <details><summary>看例題：講義範例 7</summary>
+          <p>(1) \((g\circ f)(x)=\sqrt{16+6x-x^2}\)，由 \(16+6x-x^2\ge 0\) 得定義域 <strong>\([-2, 8]\)</strong>。<br/>
+          (2) \((f\circ g)(x)=16+6\sqrt{x}-x\)，定義域 <strong>\([0, \infty)\)</strong>。<br/>
+          (3) \((g\circ f)(3)=5\)，\((f\circ g)(9)=25\)。</p>
+        </details>
+      </div>
+      <div class="example">
+        <div class="example-q">SOP 類型 5：求反函數 \(f^{-1}(x)\)（講義概念 5 右側例題與類題）</div>
+        <ol class="sop-list"><li>記下原函數的值域（即反函數定義域）。</li><li>寫 \(y=f(x)\) 反解 \(x\)（開根號時依原定義域選正負）。</li><li>將 \(x, y\) 互換即得 \(f^{-1}(x)\)。</li></ol>
+        <details><summary>看例題：講義右側 3 題</summary>
+          <p><strong>(1) \(f_1(x)=\frac{x-3}{x-4}\)</strong>：反解得 \(x=\frac{4y-3}{y-1}\) → \(f_1^{-1}(x)=\mathbf{\frac{4x-3}{x-1}\;(x\neq 1)}\)。<br/>
+          <strong>(2) \(f_2(x)=\sqrt{16-x^2}\;(0\le x\le 4)\)</strong>：原值域 \([0,4]\)，反解取正根得 \(f_2^{-1}(x)=\mathbf{\sqrt{16-x^2}\;(0\le x\le 4)}\)。<br/>
+          <strong>類題 \(f(x)=x^3+1\)</strong> → \(f^{-1}(x)=\mathbf{\sqrt[3]{x-1}}\)。<br/>
+          <strong>免求反函數速解法（\(f^{-1}(b)=a \iff f(a)=b\)）</strong>：若 \(f(x)=\frac{2x+1}{x+a}\) 且 \(f^{-1}(3)=2\)，直接寫 \(f(2)=3 \implies \frac{5}{2+a}=3 \implies a=\mathbf{-\frac{1}{3}}\)！</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>Made with Manim Community v0.22.1（3Blue1Brown 引擎）｜選修數學甲（上）1-3 零基礎視覺化教材</footer>
+  </div>
+</body>
+</html>

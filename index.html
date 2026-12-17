@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>選修數學甲（上）第一章｜零基礎 Manim 視覺化教材</title>
+  <style>
+    :root { --bg:#0b0f19; --surface:#131a2a; --card:#182135; --border:#2a3650; --text:#e6edf7; --muted:#94a3b8; --blue:#58c4dd; --yellow:#facc15; --green:#83c167; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+    .wrap { max-width:900px; margin:0 auto; padding:48px 22px 80px; }
+    .tag { display:inline-block; font-size:13px; font-weight:700; color:var(--blue); background:rgba(88,196,221,0.14); border:1px solid rgba(88,196,221,0.35); padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+    h1 { font-size:34px; margin:6px 0 12px; }
+    .lead { color:var(--muted); font-size:17px; margin:0 0 36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:22px; }
+    a.card {
+      display:block; text-decoration:none; color:inherit;
+      background:var(--surface); border:1px solid var(--border); border-radius:16px;
+      padding:24px; transition:border-color 0.2s, transform 0.2s;
+    }
+    a.card:hover { border-color:var(--blue); transform:translateY(-3px); }
+    .sec-num { font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:6px; }
+    .card h2 { font-size:22px; margin:0 0 10px; color:#fff; }
+    .card p { font-size:15px; color:var(--muted); margin:0 0 14px; }
+    .pill { display:inline-block; font-size:12.5px; color:var(--green); background:rgba(131,193,103,0.14); border:1px solid rgba(131,193,103,0.3); padding:2px 9px; border-radius:999px; margin-right:6px; }
+    footer { text-align:center; color:var(--muted); font-size:13.5px; margin-top:52px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">高中選修數學甲（上）第一章｜3Blue1Brown Manim 視覺化系列</span>
+    <h1>第一章 極限與函數｜零基礎直覺與解題 SOP</h1>
+    <p class="lead">完全沒學過也沒關係！全章共 <strong>18 支 Manim 動圖</strong>，每個公式都拆成白話零件，搭配「看起來可以其實不行」反例陷阱與全域解題 SOP。</p>
+
+    <div class="grid">
+      <a class="card" href="1-1/index.html">
+        <div class="sec-num">SECTION 1-1</div>
+        <h2>1-1 數列及其極限</h2>
+        <p>收斂 vs 發散、等比數列〈rⁿ〉左空右實、四則運算拔河陷阱、夾擠定理（三明治與分披薩）、連續複利長出尤拉數 e。</p>
+        <span class="pill">6 支 Manim 動圖</span><span class="pill">6 大反例</span><span class="pill">6 型 SOP</span>
+      </a>
+
+      <a class="card" href="1-2/index.html">
+        <div class="sec-num">SECTION 1-2</div>
+        <h2>1-2 無窮等比級數</h2>
+        <p>Σ 連加機器與堆垛公式、切正方形看懂部分和、數列 vs 級數收斂範圍關鍵對決（兩邊空心）、分項對消砍光魔術與循環小數。</p>
+        <span class="pill">4 支 Manim 動圖</span><span class="pill">6 大反例</span><span class="pill">5 型 SOP</span>
+      </a>
+
+      <a class="card" href="1-3/index.html">
+        <div class="sec-num">SECTION 1-3</div>
+        <h2>1-3 函數</h2>
+        <p>定義域／對應域／值域與 3 大禁令、奇偶對稱、絕對值左加右減與高斯階梯負數陷阱、合成函數雙機串聯、反函數 y=x 鏡射與水平線檢定。</p>
+        <span class="pill">4 支 Manim 動圖</span><span class="pill">6 大反例</span><span class="pill">5 型 SOP</span>
+      </a>
+
+      <a class="card" href="1-4/index.html">
+        <div class="sec-num">SECTION 1-4</div>
+        <h2>1-4 函數的極限與連續</h2>
+        <p>挖洞有極限 vs 斷裂無極限、蝴蝶結夾擠 x·sin(1/x)、0/0 砍掉搗蛋因子、一筆畫連續函數、介值定理與勘根定理。</p>
+        <span class="pill">4 支 Manim 動圖</span><span class="pill">6 大反例</span><span class="pill">5 型 SOP</span>
+      </a>
+    </div>
+
+    <footer>Made with Manim Community v0.22.1（3Blue1Brown 引擎）｜配合南一版高中選修數學甲（上）第一章</footer>
+  </div>
+</body>
+</html>
